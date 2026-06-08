@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HelloRide × Ride to Connect — Campaign Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a3f8f;
+    --blue-mid: #2554c7;
+    --blue-light: #e8f0fb;
+    --cream: #faf8f4;
+    --warm-white: #fffef9;
+    --ink: #1a1a2e;
+    --muted: #64748b;
+    --green: #166534;
+    --green-light: #dcfce7;
+    --amber: #92400e;
+    --amber-light: #fef3c7;
+    --red: #991b1b;
+    --red-light: #fee2e2;
+    --accent: #e84855;
+    --border: #d1ddf7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem; color: var(--blue);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-brand span { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+  .nav-links {
+    display: flex; gap: 0; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--muted); text-decoration: none; text-transform: uppercase;
+    padding: 0.4rem 0.7rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 56px;
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 5rem 4rem 5rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(26,63,143,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-tag::before { content: ''; width: 28px; height: 2px; background: var(--accent); }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 4vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--blue);
+    margin-bottom: 0.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-subtitle {
+    font-size: 1.1rem; color: var(--muted); font-weight: 300;
+    margin-bottom: 2.5rem; line-height: 1.7;
+    max-width: 420px;
+  }
+  .hero-meta {
+    display: flex; flex-direction: column; gap: 6px;
+    border-left: 3px solid var(--blue-light);
+    padding-left: 1rem;
+    font-size: 0.82rem; color: var(--muted);
+  }
+  .hero-meta strong { color: var(--blue); font-weight: 600; }
+  .hero-right {
+    background: var(--blue);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; top: -20%; right: -20%;
+    width: 60%; padding-bottom: 60%;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-right::after {
+    content: '';
+    position: absolute; bottom: -10%; left: -10%;
+    width: 50%; padding-bottom: 50%;
+    border-radius: 50%;
+    background: rgba(232,72,85,0.15);
+  }
+  .hero-stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: rgba(255,255,255,0.1);
+    position: relative; z-index: 1;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-stat {
+    background: rgba(0,0,20,0.3);
+    padding: 1.5rem;
+    backdrop-filter: blur(8px);
+  }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; color: white;
+    line-height: 1; margin-bottom: 0.3rem;
+  }
+  .hero-stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.55); line-height: 1.4; }
+  .hero-platform {
+    position: absolute; top: 3rem; left: 4rem; right: 4rem;
+    z-index: 1;
+  }
+  .platform-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.4); text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .platform-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem; color: white; font-style: italic;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 2.5rem; }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 0.8rem;
+  }
+  .section-tag::before { content: ''; width: 24px; height: 1.5px; background: var(--accent); }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    color: var(--blue); margin-bottom: 1.2rem; line-height: 1.2;
+  }
+  .section-intro {
+    font-size: 1rem; color: var(--muted); line-height: 1.8;
+    max-width: 680px; margin-bottom: 3rem;
+  }
+
+  /* ── COMPETITOR SECTION ── */
+  .competitor-bg { background: var(--warm-white); }
+  .comp-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  .comp-table th {
+    padding: 0.75rem 1.2rem; text-align: left;
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    border-bottom: 2px solid var(--border);
+    color: var(--muted);
+  }
+  .comp-table th:nth-child(1) { width: 18%; }
+  .comp-table th:nth-child(2) { width: 41%; background: #fafafa; }
+  .comp-table th:nth-child(3) { width: 41%; background: var(--blue-light); color: var(--blue); }
+  .comp-table td {
+    padding: 0.85rem 1.2rem; vertical-align: top;
+    border-bottom: 1px solid var(--border); line-height: 1.5;
+    color: var(--ink);
+  }
+  .comp-table td:nth-child(1) {
+    font-family: 'Space Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); white-space: nowrap;
+  }
+  .comp-table td:nth-child(2) { background: #fafafa; color: var(--muted); }
+  .comp-table td:nth-child(3) { background: var(--blue-light); }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .tag-win { color: var(--green); font-weight: 600; }
+  .tag-gap { color: var(--blue-mid); font-weight: 600; }
+  .tag-neutral { color: var(--muted); }
+  .tag-behind { color: #b45309; }
+
+  .insight-box {
+    margin-top: 2rem;
+    padding: 1.5rem 2rem;
+    background: var(--blue);
+    color: white;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .insight-box-icon {
+    font-size: 1.4rem; flex-shrink: 0; margin-top: 2px;
+  }
+  .insight-box-text {
+    font-size: 0.9rem; line-height: 1.7; color: rgba(255,255,255,0.88);
+  }
+  .insight-box-text strong { color: white; font-weight: 600; }
+
+  /* ── INITIATIVES ── */
+  .initiatives-bg { background: var(--cream); }
+  .initiatives-grid {
+    display: grid; grid-template-columns: 280px 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .init-sidebar {
+    background: var(--blue);
+    padding: 0;
+  }
+  .init-tab {
+    padding: 1.4rem 1.8rem;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.2s;
+    position: relative;
+  }
+  .init-tab:hover { background: rgba(255,255,255,0.06); }
+  .init-tab.active { background: rgba(255,255,255,0.12); }
+  .init-tab.active::after {
+    content: '';
+    position: absolute; right: -1px; top: 50%; transform: translateY(-50%);
+    width: 3px; height: 60%; background: var(--accent);
+  }
+  .init-tab-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem; color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em; margin-bottom: 0.3rem;
+  }
+  .init-tab-title {
+    font-size: 0.85rem; font-weight: 600; color: white;
+    line-height: 1.3; margin-bottom: 0.4rem;
+  }
+  .priority-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem; letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .p0 { background: rgba(220,252,231,0.2); color: #86efac; }
+  .p1 { background: rgba(254,243,199,0.2); color: #fcd34d; }
+  .p2 { background: rgba(219,234,254,0.2); color: #93c5fd; }
+  .p3 { background: rgba(254,226,226,0.2); color: #fca5a5; }
+
+  .init-content { display: none; padding: 3rem; animation: fadeIn 0.3s ease; }
+  .init-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+
+  .init-header { margin-bottom: 2rem; }
+  .init-priority-full {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 1rem;
+  }
+  .init-priority-full.p0-full { background: var(--green-light); color: var(--green); }
+  .init-priority-full.p1-full { background: var(--amber-light); color: var(--amber); }
+  .init-priority-full.p2-full { background: var(--blue-light); color: var(--blue-mid); }
+  .init-priority-full.p3-full { background: var(--red-light); color: var(--red); }
+
+  .init-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.9rem; color: var(--blue); line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+  .init-tagline {
+    font-size: 0.9rem; color: var(--muted); font-style: italic; line-height: 1.6;
+  }
+  .init-body { font-size: 0.88rem; line-height: 1.8; color: #374151; margin-bottom: 1.2rem; }
+  .init-h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; color: var(--blue); margin: 1.8rem 0 0.6rem;
+  }
+  .init-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .init-bullets li {
+    font-size: 0.86rem; line-height: 1.6; color: #374151;
+    padding-left: 1.2rem; position: relative;
+  }
+  .init-bullets li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--accent); font-size: 0.75rem; top: 3px;
+  }
+  .init-bullets li strong { color: var(--blue); }
+
+  .roi-table { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1.5rem; font-size: 0.8rem; }
+  .roi-table th {
+    background: var(--blue); color: white;
+    padding: 0.6rem 0.9rem; text-align: left; font-weight: 600;
+    font-size: 0.72rem; letter-spacing: 0.04em;
+  }
+  .roi-table td {
+    padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--border);
+    color: #374151; vertical-align: top;
+  }
+  .roi-table tr:last-child td { border-bottom: none; }
+  .roi-table td:first-child { color: var(--muted); font-size: 0.78rem; }
+  .roi-table td:last-child { color: var(--green); font-weight: 500; }
+  .roi-table tr:hover td { background: var(--blue-light); }
+
+  .ceo-note {
+    background: var(--amber-light);
+    border-left: 3px solid var(--amber);
+    padding: 1rem 1.2rem;
+    font-size: 0.82rem; line-height: 1.7; color: var(--amber);
+    margin-top: 1rem;
+  }
+  .ceo-note strong { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.3rem; }
+
+  .pilot-note {
+    background: var(--green-light);
+    border-left: 3px solid var(--green);
+    padding: 1rem 1.2rem;
+    font-size: 0.82rem; line-height: 1.7; color: var(--green);
+    margin-top: 1rem;
+  }
+  .pilot-note strong { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.3rem; color: var(--green); }
+
+  /* ── PRIORITY TABLE ── */
+  .priority-bg { background: var(--blue); }
+  .priority-bg .section-title { color: white; }
+  .priority-bg .section-intro { color: rgba(255,255,255,0.6); }
+  .priority-bg .section-tag { color: rgba(255,255,255,0.5); }
+  .priority-bg .section-tag::before { background: rgba(255,255,255,0.3); }
+  .priority-table { width: 100%; border-collapse: collapse; }
+  .priority-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    padding: 0.8rem 1rem; text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .priority-table td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    font-size: 0.85rem; color: rgba(255,255,255,0.85);
+    vertical-align: top;
+  }
+  .priority-table td:first-child {
+    font-family: 'Space Mono', monospace; font-size: 0.72rem; font-weight: 700;
+  }
+  .priority-table tr:hover td { background: rgba(255,255,255,0.04); }
+  .p0-td { color: #86efac !important; }
+  .p1-td { color: #fcd34d !important; }
+  .p2-td { color: #93c5fd !important; }
+  .p3-td { color: #fca5a5 !important; }
+
+  /* ── CLOSING ── */
+  .closing-bg { background: var(--warm-white); }
+  .closing-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .closing-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    line-height: 1.4; color: var(--blue);
+    position: relative;
+  }
+  .closing-quote::before {
+    content: '"';
+    font-size: 6rem; color: var(--blue-light);
+    position: absolute; top: -1.5rem; left: -1.5rem;
+    font-family: 'DM Serif Display', serif;
+    line-height: 1;
+  }
+  .closing-text { font-size: 0.9rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.5rem; }
+  .closing-sig {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; color: var(--blue); margin-bottom: 0.3rem;
+  }
+  .closing-detail { font-size: 0.78rem; color: var(--muted); font-family: 'Space Mono', monospace; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 2rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer .brand { font-family: 'DM Serif Display', serif; color: white; font-size: 1rem; }
+  footer .foot-note { font-size: 0.72rem; color: rgba(255,255,255,0.35); font-family: 'Space Mono', monospace; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 280px; }
+    .initiatives-grid, .closing-inner { grid-template-columns: 1fr; }
+    .initiatives-grid { grid-template-columns: 1fr; }
+    .init-sidebar { display: flex; overflow-x: auto; }
+    .init-tab { flex-shrink: 0; border-bottom: none; border-right: 1px solid rgba(255,255,255,0.08); }
+    .init-tab.active::after { right: 50%; bottom: -1px; top: auto; transform: translateX(50%); width: 60%; height: 3px; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    HelloRide SG
+    <span>× Ride to Connect</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#competitor">Competitor</a></li>
+    <li><a href="#initiatives">Initiatives</a></li>
+    <li><a href="#priority">Roadmap</a></li>
+    <li><a href="#closing">Closing</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Campaign Proposal · June 2026</div>
+    <h1 class="hero-title">Ride to<br><em>Connect</em></h1>
+    <p class="hero-subtitle">More than transport — a reason to meet. Six initiatives to make HelloRide Singapore's lifestyle cycling brand.</p>
+    <div class="hero-meta">
+      <div><strong>Prepared by</strong> Fei · with a little help from AI brain 🤖</div>
+      <div><strong>Shared with</strong> HelloRide Team</div>
+      <div><strong>Market</strong> Singapore · wherever there's a market fit</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-platform">
+      <div class="platform-label">Campaign Platform</div>
+      <div class="platform-name">Ride to Connect</div>
+    </div>
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <div class="hero-stat-num">10M+</div>
+        <div class="hero-stat-label">Cumulative km ridden in Singapore</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label">Campaign initiatives proposed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">0</div>
+        <div class="hero-stat-label">Anywheel community campaigns (the gap)</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">0.87</div>
+        <div class="hero-stat-label">Singapore TFR 2025 — the policy tailwind</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INITIATIVES -->
+<section class="initiatives-bg" id="initiatives">
+  <div class="container">
+    <div class="section-tag fade-up">Six Initiatives</div>
+    <h2 class="section-title fade-up">The Ride to Connect Platform</h2>
+    <p class="section-intro fade-up">Each initiative is modular and independently viable. Click to explore.</p>
+
+    <div class="initiatives-grid fade-up">
+      <div class="init-sidebar">
+        <div class="init-tab active" onclick="showInit(0, this)">
+          <div class="init-tab-num">Initiative 01</div>
+          <div class="init-tab-title">Double Unlock — The Bike Date</div>
+          <span class="priority-badge p0">P0 — Launch Now</span>
+        </div>
+        <div class="init-tab" onclick="showInit(1, this)">
+          <div class="init-tab-num">Initiative 02</div>
+          <div class="init-tab-title">Tourist Discovery Pass</div>
+          <span class="priority-badge p1">P1 — Q3 2026</span>
+        </div>
+        <div class="init-tab" onclick="showInit(2, this)">
+          <div class="init-tab-num">Initiative 03</div>
+          <div class="init-tab-title">Dating Platform Alignment</div>
+          <span class="priority-badge p1">P1 — Q3 2026</span>
+        </div>
+        <div class="init-tab" onclick="showInit(3, this)">
+          <div class="init-tab-num">Initiative 04</div>
+          <div class="init-tab-title">Bike & Mingle — Quarterly Social Rides</div>
+          <span class="priority-badge p2">P2 — Q4 2026</span>
+        </div>
+        <div class="init-tab" onclick="showInit(4, this)">
+          <div class="init-tab-num">Initiative 05</div>
+          <div class="init-tab-title">RideTrack — Community Leaderboard</div>
+          <span class="priority-badge p2">P2 — Q4 2026</span>
+        </div>
+        <div class="init-tab" onclick="showInit(5, this)">
+          <div class="init-tab-num">Initiative 06</div>
+          <div class="init-tab-title">PedalRun SG — Fun Duathlon</div>
+          <span class="priority-badge p3">P3 — 2027</span>
+        </div>
+      </div>
+
+      <!-- INIT 1: DOUBLE UNLOCK -->
+      <div class="init-content active" id="init-0">
+        <div class="init-header">
+          <div class="init-priority-full p0-full">● P0 — Launch Now</div>
+          <div class="init-title">Double Unlock — The Bike Date Feature</div>
+          <div class="init-tagline">Coffee Meets Bagel meets micromobility. Not about the $4 — about having somewhere to go.</div>
+        </div>
+        <p class="init-body">A product partnership with Coffee Meets Bagel (CMB): matched couples get their first shared HelloRide ride free when both unlock bikes at the same station using a shared 'date code' generated by the CMB app.</p>
+        <div class="init-h3">Why S$4 Free Is Not The Point</div>
+        <p class="init-body">Couples can obviously afford S$4. The real value: it removes the decision friction of "where should we even go?" The hardest part of a first date is suggesting the activity. A built-in suggestion — with a ready-made route and a small reward — transforms a blank slate into a structured, low-pressure proposition. It's a social permission slip, not a financial incentive.</p>
+        <div class="init-h3">Mechanics</div>
+        <ul class="init-bullets">
+          <li><strong>Tech scope (MVP):</strong> CMB generates a paired one-time code; both users enter it at HelloRide unlock. First 60 min each is free. No GPS matching required — the shared code is the signal.</li>
+          <li><strong>Route suggestion:</strong> On code redemption, HelloRide surfaces 3 'Date Routes' — Marina Bay loop (8km), ECP sunset trail (12km), Kallang heritage (6km) — each with a café/hawker endpoint.</li>
+          <li><strong>UGC hook:</strong> Post-ride, both users receive a shareable route trace card for Instagram Stories. No names, just the route and a tagline.</li>
+          <li><strong>Exclusivity carrot:</strong> Offer CMB 6 months of exclusivity before HelloRide approaches Bumble or Tinder.</li>
+        </ul>
+        <div class="init-h3">What's In It for CMB</div>
+        <p class="init-body">CMB's biggest product problem is match-to-IRL conversion. Most matches stall before ever meeting. This partnership gives them a specific, low-pressure first date suggestion that removes the "what should we do?" friction — a genuine product gap they want to fill. CMB gets new UI card (minimal build), joint PR, and a differentiated narrative: "the app that actually gets people off the app."</p>
+        <div class="init-h3">Projected ROI</div>
+        <table class="roi-table">
+          <tr><th>Metric</th><th>Conservative</th><th>Optimistic</th></tr>
+          <tr><td>Date codes activated (Months 1–3)</td><td>500–800 pairs</td><td>1,500–2,500 pairs</td></tr>
+          <tr><td>Subsidy cost @ S$4/pair</td><td>S$2,000–3,200</td><td>S$6,000–10,000</td></tr>
+          <tr><td>Earned media value (PR)</td><td>S$15,000–30,000</td><td>S$50,000–80,000</td></tr>
+          <tr><td>New HelloRide users from CMB</td><td>200–400</td><td>600–1,200</td></tr>
+          <tr><td>Net ROI (media minus subsidy)</td><td>+S$12,000–26,800</td><td>+S$44,000–70,000</td></tr>
+        </table>
+        <div class="pilot-note"><strong>Pilot Trigger</strong>Approach CMB BD in Month 1. 90-day pilot, code pool capped at 1,000 pairs. Success = code redemption rate >30%. If hit, expand + approach Bumble.</div>
+        <div class="ceo-note"><strong>CEO Risk Flags</strong>Brand association risk is low — this is an activity, not a dating endorsement. Main risk: code abuse (sharing with non-CMB users). Mitigate with one-time use + 72-hr expiry. Soft-launch quietly before any PR to test mechanics.</div>
+      </div>
+
+      <!-- INIT 2: TOURIST -->
+      <div class="init-content" id="init-1">
+        <div class="init-header">
+          <div class="init-priority-full p1-full">● P1 — Q3 2026</div>
+          <div class="init-title">HelloRide Discovery Pass</div>
+          <div class="init-tagline">For the tourist who wants to see Singapore, not be bused through it.</div>
+        </div>
+        <p class="init-body">A packaged tourist product: 5 cumulative hours of ride time, valid across 3 days, with curated self-guided route maps. Sold via Klook, distributed through Grab, hotels, and eSIM partner Firsty.</p>
+        <div class="init-h3">The Pricing Math</div>
+        <p class="init-body">HelloRide's pay-as-you-go rate: S$1 for first 30 min, S$0.50 per 10 min after. Five hours spread across ~6 unlock sessions works out to ~S$18 pay-as-you-go. The Discovery Pass at <strong>S$15 for 5 cumulative hours</strong> saves ~17%, removes the mental meter-watching, and reframes the experience: "I have 5 hours of Singapore to explore on a bike." That's a product. A running meter is just anxiety.</p>
+        <div class="init-h3">Three Curated Routes</div>
+        <ul class="init-bullets">
+          <li><strong>Route 1 — Bayfront & Gardens Loop:</strong> 7km · ~45 min · Marina Bay Sands → ArtScience Museum → Gardens by the Bay → Satay by the Bay</li>
+          <li><strong>Route 2 — ECP Sunset & Katong Heritage:</strong> 10km · ~70 min · East Coast Lagoon → Katong shophouses → Marine Cove → Bedok jetty</li>
+          <li><strong>Route 3 — Kallang River Cultural Trail:</strong> 8km · ~55 min · Merdeka Bridge → National Stadium → Geylang Serai → Old Airport Road hawker</li>
+        </ul>
+        <p class="init-body">Routes delivered as a clean PDF/web page (QR code on pass). Offline-friendly. No in-app navigation build required for MVP. Available in English, Mandarin, Japanese, Korean, Bahasa.</p>
+        <div class="init-h3">Distribution</div>
+        <ul class="init-bullets">
+          <li><strong>Klook listing</strong> — primary discovery channel for active tourists</li>
+          <li><strong>Grab app</strong> — tourist-mode CTA (leverages existing integration)</li>
+          <li><strong>Hotel concierge QR poster</strong> — target 20 hotels in Marina Bay/Orchard corridor</li>
+          <li><strong>Firsty eSIM bundle</strong> — travellers activating a Firsty eSIM receive a Discovery Pass credit (existing Grab co-launch partner — natural fit)</li>
+        </ul>
+        <div class="init-h3">Projected ROI</div>
+        <table class="roi-table">
+          <tr><th>Metric</th><th>Conservative</th><th>Optimistic</th></tr>
+          <tr><td>Passes sold per month</td><td>600–1,000</td><td>1,800–3,000</td></tr>
+          <tr><td>Revenue @ S$15/pass</td><td>S$9,000–15,000</td><td>S$27,000–45,000</td></tr>
+          <tr><td>Less Klook commission (~20%)</td><td>(S$1,800–3,000)</td><td>(S$5,400–9,000)</td></tr>
+          <tr><td>Net monthly revenue</td><td>S$5,700–9,500</td><td>S$18,100–30,000</td></tr>
+          <tr><td>12-month net revenue potential</td><td>S$68,400–114,000</td><td>S$217,200–360,000</td></tr>
+        </table>
+        <div class="pilot-note"><strong>Pilot Trigger</strong>Build Route 1 (Bayfront) as a static web page + Klook listing. Route page build cost: ~S$2,000–3,000. Target: 300 pass activations in 60 days. If Klook conversion >8%, build full route suite + hotel program.</div>
+        <div class="ceo-note"><strong>CEO Risk Flags</strong>Route safety review with LTA before launch (Marina Bay pedestrian/cyclist overlap). Klook 20% commission is significant — evaluate direct booking via hotel concierge at scale. App reliability on overseas SIMs must be tested.</div>
+      </div>
+
+      <!-- INIT 3: DATING PLATFORM -->
+      <div class="init-content" id="init-2">
+        <div class="init-header">
+          <div class="init-priority-full p1-full">● P1 — Q3 2026</div>
+          <div class="init-title">Ride Together SG</div>
+          <div class="init-tagline">Where government tailwind meets brand opportunity.</div>
+        </div>
+        <p class="init-body">GovTech explored a government-backed dating platform ('Firstdate') in April 2026, explicitly citing activity-based outings as a preferred format for singles aged 21–35. Singapore's TFR hit a historic low of 0.87 in 2025. HelloRide can be the cycling infrastructure layer for how Singaporeans meet — without ever calling itself a dating company.</p>
+        <div class="init-h3">Two Tracks</div>
+        <ul class="init-bullets">
+          <li><strong>Private platform track (90-day turnaround):</strong> Approach Lunch Actually (160,000 first dates), Kopi Date, Paktor. HelloRide provides 60-min ride credits at bulk rate (~S$1.20 vs S$1.50 retail); dating platforms bundle into paid memberships as a 'first date activity' add-on.</li>
+          <li><strong>Government track (18–24 months):</strong> Draft a 1-page concept note to SDN positioning HelloRide as an 'active dating infrastructure' partner. Relationship-building only — do not plan any Q3/Q4 revenue against this.</li>
+        </ul>
+        <div class="init-h3">Why Dating Platforms Need This</div>
+        <p class="init-body">Every dating platform's data shows the same thing: users match, message, and stall. The step from "let's meet" to "here's where" is where most dates die. A HelloRide bike date is a specific, low-pressure suggestion that removes that friction — exactly the gap these platforms want to fill but cannot solve themselves.</p>
+        <div class="init-h3">Projected ROI</div>
+        <table class="roi-table">
+          <tr><th>Metric</th><th>Conservative</th><th>Optimistic</th></tr>
+          <tr><td>Credits sold to dating platforms (Year 1)</td><td>S$10,000–18,000</td><td>S$35,000–55,000</td></tr>
+          <tr><td>New HelloRide users from referrals</td><td>250–500</td><td>700–1,200</td></tr>
+          <tr><td>30-day retention of referred users</td><td>25–35%</td><td>40–50%</td></tr>
+          <tr><td>PR value of government alignment story</td><td>S$15,000</td><td>S$50,000</td></tr>
+        </table>
+        <div class="pilot-note"><strong>Pilot Trigger</strong>Contact Lunch Actually + Kopi Date BD in Month 1. 90-day pilot with 500 bundled credits each. Metrics: redemption rate, post-redemption retention, NPS. Government track: concept note to SDN by end Q3, no resources beyond one meeting.</div>
+        <div class="ceo-note"><strong>CEO Risk Flags</strong>HelloRide must never be positioned as a dating company. 'Active lifestyle' is the brand frame; dating is only the partnership framing. Vet partner platform quality carefully — poor user sentiment on a partner app reflects on HelloRide.</div>
+      </div>
+
+      <!-- INIT 4: BIKE & MINGLE -->
+      <div class="init-content" id="init-3">
+        <div class="init-header">
+          <div class="init-priority-full p2-full">● P2 — Q4 2026</div>
+          <div class="init-title">Bike & Mingle</div>
+          <div class="init-tagline">Quarterly social cycling sessions. Running clubs have weekly runs — HelloRide gets a quarterly community moment.</div>
+        </div>
+        <div class="init-h3">Why Quarterly, Not Monthly</div>
+        <p class="init-body">Monthly events sound exciting until you're running them. Each one requires: bike pre-positioning, marshal coordination, F&B partner confirmation, registration management, and post-event content production. Quarterly events allow enough lead time to do each one properly, build anticipation, and generate press. Four well-executed events beat twelve mediocre ones every time.</p>
+        <div class="init-h3">Bike Logistics — The CEO Question Answered</div>
+        <ul class="init-bullets">
+          <li><strong>How many bikes:</strong> 50 participants (pilot) = 50 bikes within a 500m radius of the start point at 8am.</li>
+          <li><strong>Is this feasible?</strong> Yes — HelloRide already concentrates a large portion of its fleet near East Coast Park, one of their highest-demand leisure zones. The challenge is 50 bikes at one specific cluster of stations, not spread across the park.</li>
+          <li><strong>Solution:</strong> Ops team flags the event date 1 week ahead and manually redistributes bikes to designated start-point stations (e.g., Marine Cove). Standard fleet management practice — needs coordination, not new infrastructure.</li>
+          <li><strong>Backup:</strong> A bike rebalancing van (which HelloRide operates routinely) can top up the station T-30 minutes before start. Marshal confirms count at T-60.</li>
+          <li><strong>Route:</strong> Loop route for the pilot (participants return to start) — avoids split-fleet logistics at a second location.</li>
+        </ul>
+        <div class="init-h3">Event Format</div>
+        <ul class="init-bullets">
+          <li><strong>Cadence:</strong> March, June, September, December (avoiding monsoon peaks and major race clashes)</li>
+          <li><strong>Format:</strong> 12–15km loop, East Coast Park, 8:00–10:00am. Social pace (15–20 km/h). Staggered waves of 20 for natural conversation flow.</li>
+          <li><strong>Registration:</strong> Via HelloRide app. Optional tag: 'solo' or 'with friends' — no 'singles' label needed.</li>
+          <li><strong>Post-ride:</strong> Co-branded brunch voucher at a café partner (Cedele Marine Cove, Rider's Café). Partner provides group discount; HelloRide provides foot traffic and branding.</li>
+          <li><strong>Content:</strong> Event photographer. Digital 'ride badge' in-app post-event. Group photo + route trace to social with rider consent.</li>
+        </ul>
+        <div class="init-h3">Projected ROI</div>
+        <table class="roi-table">
+          <tr><th>Metric</th><th>Conservative</th><th>Optimistic</th></tr>
+          <tr><td>New app sign-ups per event</td><td>60–100</td><td>120–200</td></tr>
+          <tr><td>Organic social reach per event</td><td>8,000–15,000 impressions</td><td>25,000–50,000 impressions</td></tr>
+          <tr><td>Press coverage per event</td><td>1–2 placements</td><td>3–5 placements</td></tr>
+          <tr><td>Annual cost (4 events)</td><td>S$12,000</td><td>S$20,000</td></tr>
+          <tr><td>Annual earned media value</td><td>S$60,000–100,000</td><td>S$150,000–250,000</td></tr>
+        </table>
+        <div class="pilot-note"><strong>Pilot Trigger</strong>One pilot event in December 2026. Target 50 riders. Track: app downloads on event day, 30-day ride frequency vs. control group, NPS. If NPS >65 and media secured, commit to quarterly cadence from January 2027.</div>
+        <div class="ceo-note"><strong>CEO Risk Flags</strong>Operational bandwidth is the real constraint — this is a real event, not a digital campaign. Assign one internal owner + freelance coordinator per edition. Check LTA regulations on group cycling on PCN paths. Ride marshal system essential (1 per 15 riders).</div>
+      </div>
+
+      <!-- INIT 5: LEADERBOARD -->
+      <div class="init-content" id="init-4">
+        <div class="init-header">
+          <div class="init-priority-full p2-full">● P2 — Q4 2026</div>
+          <div class="init-title">RideTrack — Community Leaderboard</div>
+          <div class="init-tagline">Like Strava, but for bike-sharing. Who cycled the most in Singapore this month?</div>
+        </div>
+        <div class="init-h3">Does a Leaderboard Acquire New Users?</div>
+        <p class="init-body">Honest answer: no, not directly. A leaderboard is a <strong>retention and engagement tool</strong>, not an acquisition tool. Its job is to give existing users a reason to open the HelloRide app on a Tuesday when they don't strictly need to ride — and to make frequent riders feel seen. The model is Strava segments, Grab's tier system, Apple Fitness rings. None of these acquire users by themselves. They keep existing ones engaged, and those engaged users then talk about it. Word of mouth from engaged users drives acquisition.</p>
+        <div class="init-h3">How It Works</div>
+        <ul class="init-bullets">
+          <li><strong>Auto-participation:</strong> Every HelloRide ride is already logged by account. No separate sign-up needed. Every user already has a profile — the account is the profile.</li>
+          <li><strong>Individual monthly leaderboard:</strong> Top 50 riders by cumulative km in the current calendar month. Resets monthly. Displayed under a new 'Community' tab in-app. Usernames only (privacy default, opt-in for real name).</li>
+          <li><strong>Corporate Cup:</strong> Companies register a team of 4–10 employees. Team cumulative km tracked. Corporate leaderboard shows company names — relevant for HR wellness programs. Different from the individual board.</li>
+          <li><strong>Monthly rewards:</strong> Top 3 individuals: S$20 HelloRide credits + digital badge. Rank 4–10: S$5 credits. Corporate Cup winner: 3-month team pass + social shoutout. Fixed monthly reward budget ~S$500.</li>
+          <li><strong>Engagement mechanics:</strong> Progress bar (km to next rank), streak tracking (consecutive weeks riding), seasonal challenges ('Ride 50km this December').</li>
+        </ul>
+        <div class="init-h3">Product Requirements</div>
+        <p class="init-body">This is a product build, not just a marketing campaign. A 'Community' tab in the HelloRide app — live leaderboard, user's own rank, streak counter, badge display. Back-end is straightforward (HelloRide already tracks every ride). Primarily a front-end UI build + monthly rewards fulfilment process. Estimated: 6–8 weeks engineering time for MVP. This is why it's P2 — depends on product roadmap and engineering capacity.</p>
+        <div class="init-h3">Projected ROI</div>
+        <table class="roi-table">
+          <tr><th>Metric</th><th>Conservative</th><th>Optimistic</th></tr>
+          <tr><td>Monthly active user increase</td><td>+15–25%</td><td>+30–45%</td></tr>
+          <tr><td>Rides per engaged user increase</td><td>+2–4 rides/month</td><td>+5–8 rides/month</td></tr>
+          <tr><td>Monthly rewards cost</td><td>S$200–400</td><td>S$400–600</td></tr>
+          <tr><td>Corporate team registrations (Year 1)</td><td>10–20 teams</td><td>30–60 teams</td></tr>
+        </table>
+        <div class="pilot-note"><strong>Pilot Trigger</strong>Requires product team sign-off and engineering roadmap slot. If engineering capacity unavailable, a manual version (monthly email to top 10 riders with credits) serves as low-tech proof of concept before full build.</div>
+        <div class="ceo-note"><strong>CEO Risk Flags</strong>Data privacy: leaderboard defaults to anonymised usernames, opt-in for public profile. Rewards must be capped per month — set a fixed budget and make it transparent in T&Cs. Competitive differentiation: Anywheel has no equivalent feature — genuine first-mover advantage if executed cleanly.</div>
+      </div>
+
+      <!-- INIT 6: PEDALRUN -->
+      <div class="init-content" id="init-5">
+        <div class="init-header">
+          <div class="init-priority-full p3-full">● P3 — 2027</div>
+          <div class="init-title">PedalRun SG — The Fun Duathlon</div>
+          <div class="init-tagline">15km bike + 5km run. Initiative 3 is a social ride. This is a sweat-and-finisher-medal race. Different animal entirely.</div>
+        </div>
+        <div class="init-h3">Initiative 4 vs Initiative 6 — The Critical Difference</div>
+        <table class="roi-table">
+          <tr><th>Dimension</th><th>Initiative 4 (Bike & Mingle)</th><th>Initiative 6 (PedalRun)</th></tr>
+          <tr><td>Activity</td><td>Group leisure social ride</td><td>Bike segment + run segment (athletic)</td></tr>
+          <tr><td>Audience</td><td>Singles, social cyclists</td><td>Fitness enthusiasts, corporate teams</td></tr>
+          <tr><td>Energy</td><td>Low-pressure, conversational</td><td>High-energy, sweat, finisher medal</td></tr>
+          <tr><td>Revenue</td><td>Brand/marketing value, F&B</td><td>Ticket sales + sponsorship</td></tr>
+          <tr><td>Complexity</td><td>Low — ops coordination</td><td>High — LTA permits, event agency</td></tr>
+          <tr><td>When</td><td>Q4 2026</td><td>Q1 2027 (after 4 succeeds)</td></tr>
+        </table>
+        <div class="init-h3">Format</div>
+        <p class="init-body">Community duathlon: 15km bike on East Coast Park → 5km run to finish. No road closures, no elite chip timing, no team requirement. Casual wave starts, finisher tee, shareable medal. Think Color Run energy meets Park Connector infrastructure. Social and accessible — not triathlon lite.</p>
+        <div class="init-h3">The Series (Year 2+)</div>
+        <p class="init-body">If the pilot achieves NPS >70 and 2 sponsors commit, PedalRun evolves into a quarterly series with its own season leaderboard — separate from the RideTrack app leaderboard. This one tracks race finishers: fastest cumulative times, most events completed, Corporate Cup. The season arc creates retention: participants register for all four events upfront, train across the year, and compete for a season champion title.</p>
+        <div class="init-h3">Projected ROI — Pilot Event</div>
+        <table class="roi-table">
+          <tr><th>Metric</th><th>Conservative</th><th>Optimistic</th></tr>
+          <tr><td>Participant revenue (400 × S$55)</td><td>S$22,000</td><td>S$27,500</td></tr>
+          <tr><td>Sponsorship (2 sponsors × S$15K)</td><td>S$30,000</td><td>S$60,000</td></tr>
+          <tr><td>Event ops cost</td><td>(S$30,000–40,000)</td><td>(S$30,000–40,000)</td></tr>
+          <tr><td>Net pilot result</td><td>S$14,000–24,000</td><td>S$42,500–55,500</td></tr>
+        </table>
+        <div class="pilot-note"><strong>Pilot Trigger</strong>Do not launch until Initiative 4 (Bike & Mingle) has run at least two successful quarterly editions. Use those events as proof of concept for sponsor pitches. PedalRun pilot date: Q1 2027. Partner with professional event ops company — do not build in-house.</div>
+        <div class="ceo-note"><strong>CEO Risk Flags</strong>Operational complexity is the primary concern: LTA permits, safety marshaling for combined bike-run format, insurance, weather contingency. Professional event partner is non-negotiable from Day 1. Position clearly as 'fun race' not 'competitive triathlon' to avoid audience confusion with Tri-Factor and similar events.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITOR -->
+<section class="competitor-bg" id="competitor">
+  <div class="container">
+    <div class="section-tag fade-up">Market Intelligence</div>
+    <h2 class="section-title fade-up">HelloRide vs Anywheel</h2>
+    <p class="section-intro fade-up">Anywheel has 35,000 bikes and a head start. HelloRide cannot win on fleet size. The differentiation is not the bike — it's what the bike enables.</p>
+
+    <table class="comp-table fade-up">
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>🚲 Anywheel — Singapore's largest operator</th>
+          <th>🔵 HelloRide — Grab ecosystem · Razer co-brand</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Fleet size</td>
+          <td><span class="tag-behind">~35,000 bikes — nearly double HelloRide</span></td>
+          <td><span class="tag-neutral">~20,000 bikes — LTA licensed to June 2026</span></td>
+        </tr>
+        <tr>
+          <td>Pricing</td>
+          <td><span class="tag-neutral">S$1 / 30 min (passes from S$6.90/week)</span></td>
+          <td><span class="tag-neutral">S$1 / 30 min — on par</span></td>
+        </tr>
+        <tr>
+          <td>Ecosystem</td>
+          <td><span class="tag-behind">No Grab, no super-app integration</span></td>
+          <td><span class="tag-win">Grab + Ryde + EngageLab + Firsty eSIM</span></td>
+        </tr>
+        <tr>
+          <td>Brand identity</td>
+          <td><span class="tag-neutral">Green commuter utility — functional, local</span></td>
+          <td><span class="tag-win">Lifestyle emerging — Razer co-brand, ride-to-earn</span></td>
+        </tr>
+        <tr>
+          <td>App UX</td>
+          <td><span class="tag-behind">Recurring complaints: hidden parking zones, punitive S$10 top-up for tourists</span></td>
+          <td><span class="tag-neutral">Room to improve on navigation</span></td>
+        </tr>
+        <tr>
+          <td>Tourist product</td>
+          <td><span class="tag-behind">None — app built for commuter short-hops only</span></td>
+          <td><span class="tag-gap">None yet — first-mover opportunity (Initiative 2)</span></td>
+        </tr>
+        <tr>
+          <td>Community & social</td>
+          <td><span class="tag-behind">Zero events, zero social campaigns, zero 'tribe'</span></td>
+          <td><span class="tag-gap">Zero — entire space unclaimed (this proposal)</span></td>
+        </tr>
+        <tr>
+          <td>Dating / singles angle</td>
+          <td><span class="tag-behind">Never attempted</span></td>
+          <td><span class="tag-gap">Never attempted — policy tailwind now exists</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="insight-box fade-up">
+      <div class="insight-box-icon">💡</div>
+      <div class="insight-box-text"><strong>The strategic window:</strong> Anywheel moves people. HelloRide should connect them. That is the entire campaign platform — and it's a space Anywheel has never touched, cannot easily touch, and has shown no interest in touching. Every initiative in this proposal operates in that unclaimed territory.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIORITY -->
+<section class="priority-bg" id="priority">
+  <div class="container">
+    <div class="section-tag fade-up">Ruthlessly Sequenced</div>
+    <h2 class="section-title fade-up">Roadmap & Priorities</h2>
+    <p class="section-intro fade-up">When everything is a priority, nothing is. One P0. Two P1s. Two P2s. One P3.</p>
+    <table class="priority-table fade-up">
+      <tr>
+        <th>Priority</th>
+        <th>Initiative</th>
+        <th>Timeline</th>
+        <th>Budget Est.</th>
+        <th>Key Dependency</th>
+      </tr>
+      <tr>
+        <td class="p0-td">P0 — Now</td>
+        <td>1. Double Unlock (CMB partnership)</td>
+        <td>60-day deal close</td>
+        <td>S$3–10K subsidy</td>
+        <td>CMB BD agreement</td>
+      </tr>
+      <tr>
+        <td class="p1-td">P1 — Q3 '26</td>
+        <td>2. Tourist Discovery Pass</td>
+        <td>60-day build + list</td>
+        <td>S$5–8K product build</td>
+        <td>Klook listing, route design</td>
+      </tr>
+      <tr>
+        <td class="p1-td">P1 — Q3 '26</td>
+        <td>3. Dating Platform Credits</td>
+        <td>90-day deal</td>
+        <td>S$2–5K marketing</td>
+        <td>Lunch Actually / Kopi Date BD</td>
+      </tr>
+      <tr>
+        <td class="p2-td">P2 — Q4 '26</td>
+        <td>4. Bike & Mingle (pilot event)</td>
+        <td>90-day planning lead</td>
+        <td>S$3–5K per event</td>
+        <td>Ops coordination, café partner</td>
+      </tr>
+      <tr>
+        <td class="p2-td">P2 — Q4 '26</td>
+        <td>5. RideTrack Leaderboard</td>
+        <td>8-week engineering build</td>
+        <td>S$15–25K product</td>
+        <td>Engineering roadmap slot</td>
+      </tr>
+      <tr>
+        <td class="p3-td">P3 — 2027</td>
+        <td>6. PedalRun SG (pilot race)</td>
+        <td>6-month planning lead</td>
+        <td>S$30–40K event</td>
+        <td>LTA permits, event agency, Initiative 4 success</td>
+      </tr>
+    </table>
+    <div style="margin-top:2rem;padding:1.5rem 2rem;background:rgba(220,252,231,0.1);border-left:3px solid #86efac;">
+      <p style="font-size:0.85rem;color:rgba(255,255,255,0.8);line-height:1.7;"><strong style="color:#86efac;">Why P0?</strong> Double Unlock has the highest earned media ROI relative to cash outlay — subsidy cost is tiny, PR value is large. It requires no product build. The CMB partnership creates immediate differentiation from Anywheel. Start here.</p>
+    </div>
+    <div style="margin-top:1rem;padding:1.5rem 2rem;background:rgba(254,243,199,0.08);border-left:3px solid #fcd34d;">
+      <p style="font-size:0.85rem;color:rgba(255,255,255,0.8);line-height:1.7;"><strong style="color:#fcd34d;">Why P3?</strong> PedalRun is the most exciting idea and the most operationally complex. Treating it as P3 is not a downgrade — it's giving it the conditions to succeed. A rushed event damages brand reputation far more than a delayed one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing-bg" id="closing">
+  <div class="container">
+    <div class="closing-inner">
+      <div>
+        <div class="section-tag">The Opportunity</div>
+        <div class="closing-quote">Anywheel moves people.<br>HelloRide <em>connects</em> them.</div>
+      </div>
+      <div>
+        <p class="closing-text">That distinction is the entire campaign platform — and right now, in Singapore's bike-sharing market, it is entirely unclaimed. Anywheel will be very hard to beat on fleet size and commuter convenience. HelloRide should not try.</p>
+        <p class="closing-text">HelloRide wins by being the brand that Singaporeans have a relationship with — because it helped them go on a date, explore a new neighbourhood, or finish their first fun race. That's not a feature. That's a brand.</p>
+        <div style="border-top:1px solid var(--border);padding-top:1.5rem;margin-top:1.5rem;">
+          <div class="closing-sig">Feihong Chen</div>
+          <div class="closing-detail">BD & Partnerships Professional · Cafei.Space · June 2026</div>
+          <p style="font-size:0.82rem;color:var(--muted);margin-top:0.8rem;line-height:1.7;">Open to a conversation on whichever initiative fits HelloRide's near-term priorities — happy to start wherever makes most sense for your roadmap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">HelloRide × Ride to Connect</div>
+  <div class="foot-note">Confidential · Cafei.Space · June 2026</div>
+</footer>
+
+<script>
+  // Tab switching
+  function showInit(index, el) {
+    document.querySelectorAll('.init-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.init-content').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('init-' + index).classList.add('active');
+  }
+
+  // Scroll-triggered fade-ups
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
